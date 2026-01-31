@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Basic Calculator</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      .btn-equal {
+        height: calc(100% + 0.5rem);
+      }
+
+      /* Light theme (default) */
+      body {
+        transition: background-color 0.3s ease;
+      }
+
+      .calculator-card {
+        transition:
+          background-color 0.3s ease,
+          border-color 0.3s ease;
+      }
+
+      /* Dark theme */
+      body.dark-theme {
+        background-color: #1a1a1a !important;
+      }
+
+      body.dark-theme .calculator-card {
+        background-color: #2d2d2d;
+        border-color: #444;
+      }
+
+      body.dark-theme .card-title {
+        color: #fff;
+      }
+
+      body.dark-theme .form-control {
+        background-color: #1a1a1a;
+        border-color: #444;
+        color: #fff;
+      }
+
+      body.dark-theme .btn-light {
+        background-color: #3d3d3d;
+        border-color: #555;
+        color: #fff;
+      }
+
+      body.dark-theme .btn-light:hover {
+        background-color: #4d4d4d;
+      }
+
+      body.dark-theme .btn-secondary {
+        background-color: #505050;
+        border-color: #666;
+      }
+
+      body.dark-theme .btn-secondary:hover {
+        background-color: #606060;
+      }
+
+      .theme-toggle {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        cursor: pointer;
+        font-size: 1.2rem;
+      }
+    </style>
+  </head>
+
+  <body
+    class="d-flex justify-content-center align-items-center vh-100 bg-light"
+  >
+    <div class="card calculator-card" style="width: 18rem; position: relative">
+      <div class="card-body">
+        <span class="theme-toggle" onclick="toggleTheme()">
+          <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+        </span>
+        <h5 class="card-title text-center mb-3">
+          <i class="bi bi-calculator"></i> Basic Calculator
+        </h5>
+
+        <input
+          type="text"
+          id="display"
+          class="form-control mb-3 text-end"
+          value="0"
+          readonly
+        />
+
+        <div class="row g-2">
+          <div class="col-3">
+            <button class="btn btn-secondary w-100" onclick="clearDisplay()">
+              C
+            </button>
+          </div>
+          <div class="col-3">
+            <button
+              class="btn btn-secondary w-100"
+              onclick="appendOperator('/')"
+            >
+              /
+            </button>
+          </div>
+          <div class="col-3">
+            <button
+              class="btn btn-secondary w-100"
+              onclick="appendOperator('*')"
+            >
+              *
+            </button>
+          </div>
+          <div class="col-3">
+            <button class="btn btn-danger w-100" onclick="backspace()">
+              <i class="bi bi-arrow-left"></i>
+            </button>
+          </div>
+
+          <div class="col-3">
+            <button class="btn btn-light w-100" onclick="appendNumber('7')">
+              7
+            </button>
+          </div>
+          <div class="col-3">
+            <button class="btn btn-light w-100" onclick="appendNumber('8')">
+              8
+            </button>
+          </div>
+          <div class="col-3">
+            <button class="btn btn-light w-100" onclick="appendNumber('9')">
+              9
+            </button>
+          </div>
+          <div class="col-3">
+            <button
+              class="btn btn-secondary w-100"
+              onclick="appendOperator('-')"
+            >
+              -
+            </button>
+          </div>
+
+          <div class="col-3">
+            <button class="btn btn-light w-100" onclick="appendNumber('4')">
+              4
+            </button>
+          </div>
+          <div class="col-3">
+            <button class="btn btn-light w-100" onclick="appendNumber('5')">
+              5
+            </button>
+          </div>
+          <div class="col-3">
+            <button class="btn btn-light w-100" onclick="appendNumber('6')">
+              6
+            </button>
+          </div>
+          <div class="col-3">
+            <button
+              class="btn btn-secondary w-100"
+              onclick="appendOperator('+')"
+            >
+              +
+            </button>
+          </div>
+        </div>
+
+        <div class="row g-2 mt-2">
+          <div class="col-9">
+            <div class="row g-2">
+              <div class="col-4">
+                <button class="btn btn-light w-100" onclick="appendNumber('1')">
+                  1
+                </button>
+              </div>
+              <div class="col-4">
+                <button class="btn btn-light w-100" onclick="appendNumber('2')">
+                  2
+                </button>
+              </div>
+              <div class="col-4">
+                <button class="btn btn-light w-100" onclick="appendNumber('3')">
+                  3
+                </button>
+              </div>
+              <div class="col-4">
+                <button
+                  class="btn btn-light w-100"
+                  onclick="calculatePercentage()"
+                >
+                  %
+                </button>
+              </div>
+              <div class="col-4">
+                <button class="btn btn-light w-100" onclick="appendNumber('0')">
+                  0
+                </button>
+              </div>
+              <div class="col-4">
+                <button class="btn btn-light w-100" onclick="appendDecimal()">
+                  .
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="col-3">
+            <button
+              class="btn btn-primary w-100 h-100 fw-bold fs-4"
+              onclick="calculate()"
+            >
+              =
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      let currentValue = "0";
+      let previousValue = null;
+      let operator = null;
+      let shouldResetDisplay = false;
+
+      const display = document.getElementById("display");
+
+      function updateDisplay() {
+        display.value = currentValue;
+      }
+
+      function appendNumber(num) {
+        if (shouldResetDisplay) {
+          currentValue = num;
+          shouldResetDisplay = false;
+        } else {
+          currentValue = currentValue === "0" ? num : currentValue + num;
+        }
+        updateDisplay();
+      }
+
+      function appendDecimal() {
+        if (shouldResetDisplay) {
+          currentValue = "0.";
+          shouldResetDisplay = false;
+        } else if (!currentValue.includes(".")) {
+          currentValue += ".";
+        }
+        updateDisplay();
+      }
+
+      function appendOperator(op) {
+        if (operator !== null && !shouldResetDisplay) {
+          calculate();
+        }
+        previousValue = currentValue;
+        operator = op;
+        shouldResetDisplay = true;
+      }
+
+      function calculate() {
+        if (operator === null || previousValue === null) return;
+
+        const prev = parseFloat(previousValue);
+        const current = parseFloat(currentValue);
+        let result;
+
+        switch (operator) {
+          case "+":
+            result = prev + current;
+            break;
+          case "-":
+            result = prev - current;
+            break;
+          case "*":
+            result = prev * current;
+            break;
+          case "/":
+            result = current !== 0 ? prev / current : "Error";
+            break;
+          default:
+            return;
+        }
+
+        currentValue = result.toString();
+        operator = null;
+        previousValue = null;
+        shouldResetDisplay = true;
+        updateDisplay();
+      }
+
+      function calculatePercentage() {
+        const current = parseFloat(currentValue);
+        currentValue = (current / 100).toString();
+        updateDisplay();
+      }
+
+      function clearDisplay() {
+        currentValue = "0";
+        previousValue = null;
+        operator = null;
+        shouldResetDisplay = false;
+        updateDisplay();
+      }
+
+      function backspace() {
+        if (currentValue.length > 1) {
+          currentValue = currentValue.slice(0, -1);
+        } else {
+          currentValue = "0";
+        }
+        updateDisplay();
+      }
+
+      // Check for saved theme preference or default to light mode
+      const currentTheme = localStorage.getItem("theme") || "light";
+      if (currentTheme === "dark") {
+        document.body.classList.add("dark-theme");
+        document.getElementById("themeIcon").className = "bi bi-sun-fill";
+      }
+
+      function toggleTheme() {
+        const body = document.body;
+        const themeIcon = document.getElementById("themeIcon");
+
+        body.classList.toggle("dark-theme");
+
+        if (body.classList.contains("dark-theme")) {
+          themeIcon.className = "bi bi-sun-fill";
+          localStorage.setItem("theme", "dark");
+        } else {
+          themeIcon.className = "bi bi-moon-stars-fill";
+          localStorage.setItem("theme", "light");
+        }
+      }
+    </script>
+  </body>
+</html>
